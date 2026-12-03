@@ -3,13 +3,9 @@ clear; clc; close all;
 rng(42); % Tekrarlanabilir sonuçlar için sabit tohum
 
 %% 1. Veri Seti Yolunu Otomatik Bulma
-zipPath    = 'C:\Users\halit\Desktop\UCI HAR Dataset.zip';
-extractDir = 'C:\Users\halit\Desktop\UCI_HAR_Extracted';
 
-if ~exist(extractDir, 'dir')
-    fprintf('ZIP dosyası çıkarılıyor...\n');
-    unzip(zipPath, extractDir);
-end
+extractDir = 'C:\Users\halit\myz_human_motion\UCI_HAR_Extracted';
+
 
 trainFileInfo = dir(fullfile(extractDir, '**', 'X_train.txt'));
 if isempty(trainFileInfo)

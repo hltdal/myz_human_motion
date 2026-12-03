@@ -2,7 +2,7 @@
 
 Bu proje, [MathWorks MATLAB & Simulink Challenge Project Hub (#232)](https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/tree/main/projects/Human%20Motion%20Recognition%20Using%20IMUs) kapsamında geliştirilmiş bir **İnsan Hareketi Tanıma (Human Activity Recognition — HAR)** çalışmasıdır.
 
-Projede, giyilebilir / akıllı telefon tabanlı Ataletsel Ölçüm Birimi (IMU: ivmeölçer ve jiroskop) verileri kullanılarak 6 farklı insan aktivitesi **Klasik Makine Öğrenmesi (ML)** ve **Derin Öğrenme (DL)** yaklaşımlarıyla sınıflandırılmış, modeller doğruluk/hız açısından kıyaslanmış ve **MATLAB Mobile** ile toplanan gerçek telefon kayıtları üzerinde canlı testler gerçekleştirilmiştir.
+Projede, giyilebilir / akıllı telefon tabanlı Ataletsel Ölçüm Birimi (IMU: ivmeölçer ve jiroskop) verileri kullanılarak 6 farklı insan aktivitesi **Klasik Makine Öğrenmesi (ML)** ve **Derin Öğrenme (DL)** yaklaşımlarıyla sınıflandırılmış, modeller doğruluk/hız açısından kıyaslanmış ve **MATLAB Mobile** ile toplanan gerçek telefon kayıtları (`walking.mat`) üzerinde canlı testler gerçekleştirilmiştir.
 
 ---
 
@@ -23,7 +23,7 @@ Projede, giyilebilir / akıllı telefon tabanlı Ataletsel Ölçüm Birimi (IMU:
 
 - **Referans Veri Seti Üzerinde Kıyaslama:** UCI HAR veri setinde 5 klasik makine öğrenmesi modeli ile 3 derin öğrenme mimarisinin aynı kişi-bazlı (subject-based) test seti üzerinde karşılaştırılması.
 - **Uçtan Uca Öğrenme vs. Özellik Mühendisliği:** 561 ön-çıkarımlı özellik kullanan ML modelleri ile doğrudan ham `9×128` zaman serisi sinyallerinden öğrenen DL modellerinin performans ve hesaplama maliyeti analizi.
-- **Gerçek Sensör Verisiyle Doğrulama:** MATLAB Mobile üzerinden 50 Hz ile kaydedilen kendi IMU verilerimizin ön işlenmesi, yönelim/konum kaynaklı alan kayması (domain shift) problemlerinin tespiti ve yönelimden bağımsız (orientation-invariant) modellerle çözülmesi.
+- **Gerçek Sensör Verisiyle Doğrulama:** MATLAB Mobile üzerinden 50 Hz ile kaydedilen kendi IMU verimizin (`walking.mat`) ön işlenmesi, yönelim/konum kaynaklı alan kayması (domain shift) problemlerinin tespiti ve yönelimden bağımsız (orientation-invariant) modellerle çözülmesi.
 
 ---
 
@@ -40,7 +40,7 @@ Projede, giyilebilir / akıllı telefon tabanlı Ataletsel Ölçüm Birimi (IMU:
   - **ML Modelleri:** Zaman ve frekans alanından önceden çıkarılmış **561 özellik** (`X_train.txt`, `X_test.txt`).
   - **DL Modelleri ve Canlı Test:** 9 kanallı ham zaman serisi sinyalleri (`Inertial Signals`: 3 eksen `body_acc`, 3 eksen `body_gyro`, 3 eksen `total_acc` -> `9×128`).
 
-> **Not:** Boyut nedeniyle `UCI HAR Dataset` ham veri seti repoya eklenmemiştir. [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/datasets/human+activity+recognition+using+smartphones) üzerinden indirip script içindeki dosya yolunu güncellemeniz yeterlidir.
+> **Not:** `UCI_HAR_Extracted/` klasörü [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/datasets/human+activity+recognition+using+smartphones) veri setinin açılmış halini içerir.
 
 ---
 
@@ -57,24 +57,15 @@ Projede, giyilebilir / akıllı telefon tabanlı Ataletsel Ölçüm Birimi (IMU:
 ## Klasör Yapısı
 
 ```text
-.
-├── scripts/
-│   ├── har_ml_vs_dl_karsilastirma.m     # 5 ML + 3 DL modelinin eğitimi ve kıyaslaması
-│   ├── test_imu_logs_lda.m              # Ham eksenli LDA ile ilk MATLAB Mobile testi
-│   ├── test_imu_logs_lda_invariant.m    # Yönelimden bağımsız (80 özellik) LDA testi
-│   ├── test_imu_logs_lda_v2.m           # Düzenlileştirilmiş (Gamma=0.15) LDA + RF testi
-│   └── test_imu_log2_lda_vs_1dcnn.m     # Yönelimden bağımsız LDA vs. 1D-CNN canlı testi
-├── data/
-│   ├── imu_logs.mat                     # 1. MATLAB Mobile kaydı (pantolon cebi)
-│   └── imu_log2.mat                     # 2. MATLAB Mobile kaydı (kemer/bel hizası, ters)
-├── figures/
-│   ├── ml_vs_dl_accuracy.png            # 8 modelin test doğruluğu karşılaştırma grafiği
-│   ├── confusion_matrices_ml_dl.png     # En iyi ML (LDA) vs. En iyi DL (1D-CNN) hata matrisleri
-│   ├── mobile_test_1_orientation.png    # Eksen yönelimi uyumsuzluğu deneyi (imu_logs.mat)
-│   ├── mobile_test_2_amplitude.png      # Yönelim bağımsız LDA - genlik ekstrapolasyonu deneyi
-│   ├── mobile_test_3_regularized.png    # Düzenlileştirilmiş LDA vs. RF (pantolon cebi etkisi)
-│   └── mobile_test_4_belt_lda_cnn.png   # Kemer kaydı (imu_log2.mat) LDA vs. 1D-CNN sonucu
-└── README.md
+myz_human_motion/
+├── har_ml_vs_dl_karsilastirma.m     # 5 ML + 3 DL modelinin eğitimi ve kıyaslaması
+├── test_imu_log2_lda_vs_1dcnn.m     # Yönelimden bağımsız LDA vs. 1D-CNN canlı testi
+├── walking.mat                      # MATLAB Mobile ile kaydedilen telefon IMU verisi
+├── test_accuracy.png                # 8 modelin test doğruluğu karşılaştırma grafiği
+├── confusion_matrix.png             # En iyi ML (LDA) vs. En iyi DL (1D-CNN) hata matrisleri
+├── real_data_result.png             # Gerçek telefon verisi (walking.mat) LDA vs. 1D-CNN sonucu
+├── UCI_HAR_Extracted/               # UCI HAR eğitim ve test veri seti klasörü
+└── Readme.md
 ```
 
 ---
@@ -114,10 +105,10 @@ UCI HAR test seti (**2.947 örnek**) üzerinde elde edilen performans değerleri
 *(Not: `CNN-BiLSTM` satırındaki Macro-F1 ve eğitim süresi değerlerini kendi konsol çıktınızdan doldurabilirsiniz. Eğitim süreleri CPU üzerinde ölçülmüştür.)*
 
 ### Model Doğruluk Karşılaştırması
-![ML vs DL Test Doğruluğu](figures/ml_vs_dl_accuracy.png)
+![ML vs DL Test Doğruluğu](test_accuracy.png)
 
 ### En İyi ML (LDA) vs. En İyi DL (1D-CNN) Karmaşıklık Matrisleri
-![Confusion Matrices](figures/confusion_matrices_ml_dl.png)
+![En İyi ML vs En İyi DL Karmaşıklık Matrisleri](confusion_matrix.png)
 
 ### Temel Analiz Çıkarımları
 - **Klasik ML'nin Avantajı:** İyi tasarlanmış 561 zaman/frekans özelliği üzerinde doğrusal modeller (`LDA`, `Linear SVM`), 1 saniyenin altında eğitim süresiyle %95–96.4 bandına ulaşarak en yüksek genel doğruluğu vermiştir.
@@ -131,31 +122,32 @@ UCI HAR test seti (**2.947 örnek**) üzerinde elde edilen performans değerleri
 Eğitilen modeller gerçek akıllı telefon kayıtlarında test edildiğinde, laboratuvar veri seti ile günlük kullanım arasında önemli **alan kayması (domain shift)** problemleri gözlemlenmiş ve aşamalı olarak çözülmüştür:
 
 1. **Sensör Yönelimi Uyumsuzluğu (Orientation Mismatch):**
-   - UCI HAR verisinde yerçekimi `+X` eksenindeyken, cepte kaydedilen `imu_logs.mat` verisinde yerçekimi `-Y` ekseninde oluşmuştur. Eksenlere doğrudan bağımlı LDA modeli kesintisiz yürüyüşü `STANDING`/`SITTING` olarak yanlış sınıflandırmıştır.
-   - ![Eksen Uyumsuzluğu](figures/mobile_test_1_orientation.png)
-
+   - UCI HAR verisinde yerçekimi `+X` eksenindeyken, telefon farklı açıda taşındığında yerçekimi farklı eksenlerde oluşmuştur. Eksenlere doğrudan bağımlı LDA modeli kesintisiz yürüyüşü `STANDING`/`SITTING` olarak yanlış sınıflandırmıştır.
 2. **Yönelimden Bağımsız Özellikler ve Doğrusal Ekstrapolasyon Sorunu:**
-   - Özellikler yerçekimi birim vektörüne ve 3B vektör büyüklüklerine göre yeniden tanımlandığında yürüyüş ve merdiven inişi yakalanmıştır. Ancak pantolon cebindeki sert adım darbeleri (`>2g`) karesel/yüksek korelasyonlu özelliklerde aşırı z-skorları üreterek LDA'nın `LAYING` sınıfına sıçramasına yol açmıştır.
-   - ![Genlik Ekstrapolasyonu](figures/mobile_test_2_amplitude.png)
+   - Özellikler yerçekimi birim vektörüne ve 3B vektör büyüklüklerine göre yeniden tanımlandığında yürüyüş yakalanmış; ancak pantolon cebindeki sert adım darbeleri (`>2g`) yüksek korelasyonlu özelliklerde aşırı z-skorları üreterek LDA'nın `LAYING` sınıfına sıçramasına yol açmıştır.
+3. **Düzenlileştirme, Sensör Konumu Etkisi ve Nihai Doğrulama (`walking.mat`):**
+   - `log1p` genlik sıkıştırması, oran/frekans tabanlı düşük korelasyonlu 37 özellik ve kovaryans düzenlileştirmesi (`Gamma = 0.15`) ile ekstrapolasyon sıçramaları tamamen giderilmiştir.
+   - Pantolon cebindeki bacak salınımının yüksek açısal hız (3–4 rad/s) üretmesi nedeniyle düz yürüyüşün `WALKING_DOWNSTAIRS` olarak algılandığı tespit edilmiş, telefonun UCI HAR protokolüne uygun şekilde **bel/kemer hizasına** (ters konumda) sabitlenmesiyle (`walking.mat`) sinyal genlikleri beklenen aralığa (ivme ~0.2–0.6 g, jiroskop ~0.5–1.1 rad/s) oturmuştur.
+   - **Nihai Gerçek Veri Sonucu (15 Pencere — Düz Yürüyüş):**
+     - **ML (Düzenlileştirilmiş LDA):** **14/15 pencere (%93.3)** `WALKING` (yalnızca 1 pencere `WALKING_UPSTAIRS`) — Baskın aktivite: **`WALKING`**.
+     - **DL (1D-CNN):** **9/15 pencere (%60.0)** `WALKING` (6 pencere `WALKING_UPSTAIRS`) — Baskın aktivite: **`WALKING`**.
+     - Her iki model de telefonu ters konumda tutmamıza rağmen yönelimden bağımsız mimari sayesinde statik sınıflara hiç düşmeden baskın aktiviteyi doğru şekilde **`WALKING`** olarak sınıflandırmıştır.
 
-3. **Düzenlileştirme ve Sensör Konumu Etkisi (Cep vs. Bel):**
-   - `log1p` genlik sıkıştırması, oran/frekans tabanlı düşük korelasyonlu özellikler ve kovaryans düzenlileştirmesi (`Gamma = 0.15`) ile `LAYING` sıçramaları tamamen giderilmiştir.
-   - Pantolon cebindeki bacak salınımının yüksek açısal hız (3–4 rad/s) ve darbe genliği üretmesi nedeniyle düz yürüyüşün `WALKING_DOWNSTAIRS` olarak algılandığı tespit edilmiş, telefonun UCI HAR protokolüne uygun şekilde **bel/kemer hizasına** sabitlenmesiyle (`imu_log2.mat`) yönelimden bağımsız **LDA** ve **1D-CNN** modelleri birlikte doğrulanmıştır.
-   - ![Düzenlileştirilmiş LDA vs RF](figures/mobile_test_3_regularized.png)
-   - ![Bel Konumu LDA vs 1D-CNN](figures/mobile_test_4_belt_lda_cnn.png)
+### Gerçek Sensör Verisi (`walking.mat`) Test Sonucu: LDA vs. 1D-CNN
+![Gerçek Sensör Verisi Test Sonucu](real_data_result.png)
 
 ---
 
 ## Çalıştırma Adımları
 
-1. [UCI HAR Veri Setini](https://archive.ics.uci.edu/ml/datasets/human+activity+recognition+using+smartphones) indirin ve ilgili script başındaki `zipPath` / `extractDir` yolunu kendi bilgisayarınıza göre güncelleyin.
+1. MATLAB'da çalışma dizini (**Current Folder**) olarak `myz_human_motion` klasörünü seçin ve script içindeki `extractDir` yolunun `UCI_HAR_Extracted` klasörünü gösterdiğini doğrulayın.
 2. Tüm ML ve DL modellerini kıyaslamak için MATLAB'da çalıştırın:
    ```matlab
-   run('scripts/har_ml_vs_dl_karsilastirma.m')
+   run('har_ml_vs_dl_karsilastirma.m')
    ```
-3. Kendi MATLAB Mobile kaydınızı (`50 Hz`, `Acceleration` + `AngularVelocity` açık) yönelimden bağımsız **LDA** ve **1D-CNN** modelleriyle test etmek için:
+3. Kendi MATLAB Mobile kaydınızı (`walking.mat`, `50 Hz`, `Acceleration` + `AngularVelocity` açık) yönelimden bağımsız **LDA** ve **1D-CNN** modelleriyle test etmek için:
    ```matlab
-   run('scripts/test_imu_log2_lda_vs_1dcnn.m')
+   run('test_imu_log2_lda_vs_1dcnn.m')
    ```
    *(İlk çalıştırmada modeller eğitilip `trained_lda_1dcnn_invariant.mat` olarak önbelleğe alınır; sonraki kayıtlar saniyeler içinde test edilir.)*
 
