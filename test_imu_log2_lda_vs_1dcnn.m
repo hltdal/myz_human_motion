@@ -4,7 +4,7 @@ rng(42);
 
 %% 1. Dosya Yolları ve Ayarlar
 extractDir = "C:\Users\halit\Desktop\myz_human_motion\UCI_HAR_Extracted";
-sensorFile = 'walking.mat';                 % Test edilecek telefon kaydı
+sensorFile = 'walking_downstairs.mat';                 % Test edilecek telefon kaydı
 modelCache = 'trained_lda_1dcnn_invariant.mat'; % Eğitilmiş modellerin kaydedileceği dosya
 trimSec    = 2.0;                            % Baştan/sondan kırpılacak yerleştirme süresi (sn)
 fs         = 50;                             % UCI HAR örnekleme frekansı (50 Hz)
